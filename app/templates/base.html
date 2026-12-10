@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}おでかけ先チェッカー{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('main.index') }}">おでかけ先チェッカー</a>
+        <hr>
+    </header>
+
+    <!-- 全画面共通のFlashメッセージ表示領域 -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div>
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <!-- データの出どころ（Open-Meteo のデータは CC BY 4.0。出どころを書くのが利用の条件） -->
+        <p>郵便番号データ：zipcloud ／ 天気・大気のデータ：Open-Meteo.com（CC BY 4.0）</p>
+    </footer>
+</body>
+</html>

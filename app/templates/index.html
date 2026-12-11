@@ -1,14 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>おでかけ先チェッカー</h1>
-<p>郵便番号を入れると、その場所の1週間の天気を調べます。</p>
+<section class="lookup" aria-labelledby="lookup-title">
+    <div class="lookup-content">
+        <h1 id="lookup-title">おでかけ先<br>チェッカー</h1>
+        <p class="lookup-intro">郵便番号で、目的地の1週間の天気を調べます。</p>
 
-<!-- GET で /check に送る（URL は /check?zipcode=1500002 の形になる） -->
-<form action="{{ url_for('main.check') }}" method="GET">
-    <label>郵便番号：
-        <input type="text" name="zipcode" placeholder="例：1500002" maxlength="8">
-    </label>
-    <button type="submit">調べる</button>
-</form>
-<p>※ハイフンはあってもなくてもよい（150-0002 でも 1500002 でも可）。</p>
+        <form class="lookup-form" action="{{ url_for('main.check') }}" method="get">
+            <label for="zipcode">郵便番号</label>
+            <div class="lookup-controls">
+                <input id="zipcode" type="text" name="zipcode" placeholder="例：150-0002"
+                       maxlength="8" inputmode="numeric" autocomplete="postal-code" aria-describedby="zipcode-help">
+                <button class="button" type="submit">調べる <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="zipcode-help" class="lookup-help">ハイフンの有無にかかわらず入力できます。</p>
+        </form>
+    </div>
+
+    <div class="landscape" aria-hidden="true">
+        <span class="landscape-sun"></span>
+        <span class="landscape-cloud landscape-cloud--top"></span>
+        <span class="landscape-cloud landscape-cloud--bottom"></span>
+        <span class="landscape-hill landscape-hill--far"></span>
+        <span class="landscape-hill landscape-hill--near"></span>
+    </div>
+</section>
 {% endblock %}

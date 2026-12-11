@@ -3,33 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f6ef">
     <title>{% block title %}おでかけ先チェッカー{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='outing.css') }}">
 </head>
 <body>
-    <header>
-        <a href="{{ url_for('main.index') }}">おでかけ先チェッカー</a>
-        <hr>
-    </header>
+    <div class="shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('main.index') }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                おでかけ先チェッカー
+            </a>
+        </header>
 
-    <!-- 全画面共通のFlashメッセージ表示領域 -->
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}
-        <div>
-        {% for message in messages %}
-          <p>{{ message }}</p>
-        {% endfor %}
-        </div>
-      {% endif %}
-    {% endwith %}
+        <main class="site-main">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="notice" role="alert">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
 
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+            {% block content %}{% endblock %}
+        </main>
 
-    <footer>
-        <hr>
-        <!-- データの出どころ（Open-Meteo のデータは CC BY 4.0。出どころを書くのが利用の条件） -->
-        <p>郵便番号データ：zipcloud ／ 天気・大気のデータ：Open-Meteo.com（CC BY 4.0）</p>
-    </footer>
+        <footer class="site-footer">
+            <!-- Open-Meteo のデータは CC BY 4.0 -->
+            <p>
+                <span>郵便番号データ：zipcloud</span>
+                <span>天気・大気のデータ：Open-Meteo.com（CC BY 4.0）</span>
+            </p>
+        </footer>
+    </div>
 </body>
 </html>

@@ -1,53 +1,82 @@
 {% extends "base.html" %}
 {% block title %}{{ address.pref }}{{ address.city }}の天気 - おでかけ先チェッカー{% endblock %}
 {% block content %}
-<h1>{{ address.pref }}{{ address.city }}{{ address.town }}</h1>
+<div class="results">
+    <section class="place" aria-labelledby="place-title">
+        <p class="postal-code">〒 {{ zipcode[:3] }}-{{ zipcode[3:] }}</p>
+        <h1 id="place-title">{{ address.pref }}{{ address.city }}{{ address.town }}</h1>
+        <dl class="place-details">
+            <div>
+                <dt>住所</dt>
+                <dd>{{ address.pref }} {{ address.city }} {{ address.town }}</dd>
+            </div>
+            <div>
+                <dt>天気を調べた地点</dt>
+                <dd>
+                    {{ location.name }}（緯度 {{ location.latitude }}、経度 {{ location.longitude }}
+                    {%- if location.elevation is not none %}、標高 {{ location.elevation|round|int }}m{% endif %}）
+                </dd>
+            </div>
+        </dl>
+        {% if location.is_capital %}
+            <p class="place-note">※地点が見つからなかったため、{{ address.pref }}の都道府県庁所在地（{{ location.name }}）の天気を表示しています。</p>
+        {% endif %}
+    </section>
 
-<!-- ① 住所 と ② 地点 -->
-<table border="1">
-    <tr><th>郵便番号</th><td>{{ zipcode[:3] }}-{{ zipcode[3:] }}</td></tr>
-    <tr><th>住所</th><td>{{ address.pref }} {{ address.city }} {{ address.town }}</td></tr>
-    <tr>
-        <th>天気を調べた地点</th>
-        <td>
-            {{ location.name }}（緯度 {{ location.latitude }}、経度 {{ location.longitude }}
-            {%- if location.elevation is not none %}、標高 {{ location.elevation|round|int }}m{% endif %}）
-            {% if location.is_capital %}
-                <br>※地点が見つからなかったため、{{ address.pref }}の都道府県庁所在地（{{ location.name }}）の天気を表示しています。
-            {% endif %}
-        </td>
-    </tr>
-</table>
+    <section class="data-panel" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">1週間の天気</h2>
+        <div class="table-scroll" role="region" aria-labelledby="forecast-title" tabindex="0">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">日付</th>
+                        <th scope="col">天気</th>
+                        <th scope="col">最高気温</th>
+                        <th scope="col">最低気温</th>
+                        <th scope="col">降水確率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for day in forecast %}
+                        <tr>
+                            <th scope="row">{{ day.date }}</th>
+                            <td>{{ day.weather }}</td>
+                            <td class="reading reading--warm">{{ day.max }}℃</td>
+                            <td class="reading reading--cool">{{ day.min }}℃</td>
+                            <td class="reading">{{ day.rain }}%</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-<!-- ③ 1週間の天気 -->
-<h2>1週間の天気</h2>
-<table border="1">
-    <tr><th>日付</th><th>天気</th><th>最高気温</th><th>最低気温</th><th>降水確率</th></tr>
-    {% for day in forecast %}
-    <tr>
-        <td>{{ day.date }}</td>
-        <td>{{ day.weather }}</td>
-        <td>{{ day.max }}℃</td>
-        <td>{{ day.min }}℃</td>
-        <td>{{ day.rain }}%</td>
-    </tr>
-    {% endfor %}
-</table>
+    {% if air %}
+        <section class="data-panel" aria-labelledby="air-title">
+            <h2 id="air-title">PM2.5・紫外線（1日の最大）</h2>
+            <div class="table-scroll" role="region" aria-labelledby="air-title" tabindex="0">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">日付</th>
+                            <th scope="col">PM2.5（μg/m³）</th>
+                            <th scope="col">紫外線指数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for day in air %}
+                            <tr>
+                                <th scope="row">{{ day.date }}</th>
+                                <td class="reading">{{ day.pm2_5 if day.pm2_5 is not none else '―' }}</td>
+                                <td class="reading">{{ day.uv_index if day.uv_index is not none else '―' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% endif %}
 
-<!-- ④ PM2.5・紫外線（get_air_quality を作ったときだけ表示する） -->
-{% if air %}
-<h2>PM2.5・紫外線（1日の最大）</h2>
-<table border="1">
-    <tr><th>日付</th><th>PM2.5（μg/m³）</th><th>紫外線指数</th></tr>
-    {% for day in air %}
-    <tr>
-        <td>{{ day.date }}</td>
-        <td>{{ day.pm2_5 if day.pm2_5 is not none else '―' }}</td>
-        <td>{{ day.uv_index if day.uv_index is not none else '―' }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% endif %}
-
-<p><a href="{{ url_for('main.index') }}">別の郵便番号を調べる</a></p>
+    <a class="button button--quiet" href="{{ url_for('main.index') }}"><span aria-hidden="true">←</span> 別の郵便番号を調べる</a>
+</div>
 {% endblock %}

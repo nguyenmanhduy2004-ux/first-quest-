@@ -52,6 +52,13 @@ npx --yes sass@1.97.3 --no-source-map app/static/outing.scss app/static/outing.c
 
 GitHub Actions chạy kiểm thử, kiểm tra cú pháp JavaScript và đối chiếu CSS với SCSS khi push vào `main` hoặc mở pull request. Khi triển khai app, đặt `FLASK_SECRET_KEY` thành chuỗi ngẫu nhiên riêng để các tiến trình Flask dùng cùng một khóa phiên.
 
+## Gửi thay đổi
+
+1. Tạo nhánh từ `main` để làm việc.
+2. Kiểm thử thay đổi và đẩy nhánh lên GitHub.
+3. Mở pull request về `main`, ghi nội dung đã sửa và kết quả kiểm thử theo [mẫu pull request](.github/pull_request_template.md). Dùng chế độ **Draft** khi còn đang làm.
+4. Kiểm tra **Files changed** và kết quả CI trước khi gộp.
+
 ## Nguồn dữ liệu
 
 - [Zipcloud](https://zipcloud.ibsnet.co.jp/) cung cấp địa chỉ từ mã bưu điện.

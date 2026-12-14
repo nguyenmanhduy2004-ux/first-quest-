@@ -361,6 +361,21 @@ a {
   }
 }
 
+.forecast-map {
+  height: clamp(15rem, 43vw, 23rem);
+  margin-block-end: 0.85rem;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: 0.8rem;
+  background: $mint;
+}
+
+.forecast-map-status {
+  margin-block-end: 0.85rem;
+  color: $muted;
+  font-size: 0.9rem;
+}
+
 .table-scroll {
   overflow-x: auto;
   border: 1px solid $line;

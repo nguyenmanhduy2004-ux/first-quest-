@@ -330,6 +330,21 @@ a {
   font-size: clamp(1.05rem, 3vw, 1.45rem);
 }
 
+.forecast-map {
+  height: clamp(15rem, 43vw, 23rem);
+  margin-block-end: 0.85rem;
+  overflow: hidden;
+  border: 1px solid #d5dfd1;
+  border-radius: 0.8rem;
+  background: #eaf2e6;
+}
+
+.forecast-map-status {
+  margin-block-end: 0.85rem;
+  color: #4d6459;
+  font-size: 0.9rem;
+}
+
 .table-scroll {
   overflow-x: auto;
   border: 1px solid #d5dfd1;

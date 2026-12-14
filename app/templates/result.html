@@ -23,6 +23,22 @@
         {% endif %}
     </section>
 
+    <section class="data-panel" aria-labelledby="forecast-map-title">
+        <h2 id="forecast-map-title">天気を調べた地点の地図</h2>
+        {% if config.GOOGLE_MAPS_API_KEY %}
+            <div id="forecast-map" class="forecast-map" aria-label="天気を調べた地点の地図"
+                 data-latitude="{{ location.latitude }}" data-longitude="{{ location.longitude }}"
+                 data-location-name="{{ location.name }}" data-api-key="{{ config.GOOGLE_MAPS_API_KEY }}"
+                 data-map-id="{{ config.GOOGLE_MAPS_MAP_ID }}"></div>
+            <p id="forecast-map-status" class="forecast-map-status" role="status">地図を読み込んでいます…</p>
+            <script type="module" src="{{ url_for('static', filename='forecast-map.js') }}"></script>
+        {% endif %}
+        <a class="button button--quiet" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&amp;query={{ (location.latitude ~ ',' ~ location.longitude)|urlencode }}">
+            Google マップで開く
+        </a>
+    </section>
+
     <section class="data-panel" aria-labelledby="forecast-title">
         <h2 id="forecast-title">1週間の天気</h2>
         <div class="table-scroll" role="region" aria-labelledby="forecast-title" tabindex="0">

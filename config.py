@@ -4,11 +4,12 @@
 # ==========================================================
 
 from os import environ
+from secrets import token_hex
 
 
 class Config:
-    # flash で使う秘密の文字列（推測されにくい、長いランダムな文字列にする）
-    SECRET_KEY = '7c41e0b95d2a4f3e8a6b1c9d0e2f4a5b6c7d8e9f0a1b2c3d'
+    # セッションキーは環境変数から取得し、未設定ならローカル実行用に生成する
+    SECRET_KEY = environ.get('FLASK_SECRET_KEY') or token_hex(32)
 
     # --- 外部APIの URL（どれも APIキーは要らない）---
     # 郵便番号 → 住所（zipcloud）

@@ -1,39 +1,64 @@
-# first-quest
-đây là lần đầu tôi dùng github
-this is the first time i use github... this is my school project
+# outing_checker
 
-## App outing_checker
+[![CI](https://github.com/nguyenmanhduy2004-ux/first-quest-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nguyenmanhduy2004-ux/first-quest-/actions/workflows/ci.yml)
 
-Nhập mã bưu điện ở Nhật để tra cứu dự báo thời tiết 7 ngày, chỉ số UV và PM2.5.
+**おでかけ先チェッカー** là app tra thời tiết theo mã bưu điện ở Nhật. Nhập một mã để xem dự báo 7 ngày, PM2.5, chỉ số UV và vị trí lấy dự báo trên Google Maps.
 
-### Chạy trên máy
+## Chạy trên máy
 
-Từ thư mục gốc của repo, chạy các lệnh sau.
+Trong VS Code, mở thư mục repo và chọn môi trường Python từ mục **Python: Select Interpreter**. Sau đó chạy các lệnh sau trong Terminal của môi trường đó. CI kiểm tra với Python 3.13.
 
-```powershell
-python -m pip install flask requests
+```bash
+python -m pip install -r requirements.txt
 python run.py
 ```
 
-Mở `http://127.0.0.1:5000` và nhập mã `150-0002` để thử.
+Mở [http://127.0.0.1:5000](http://127.0.0.1:5000/) và thử `150-0002` để xem dự báo cho Shibuya, Tokyo. Mã có hoặc không có dấu gạch nối đều dùng được.
 
-### Bản đồ Google Maps
+## Bản đồ Google Maps
 
-Trang kết quả có nút **Google マップで開く** để mở đúng điểm lấy dự báo. Ghim dùng tọa độ của điểm dự báo, kể cả khi app chọn thủ phủ làm vị trí dự phòng.
+Ghim đánh dấu đúng tọa độ dùng để lấy dự báo, kể cả khi app phải dùng thủ phủ làm điểm dự phòng. Nút **Google マップで開く** mở điểm đó trực tiếp trên Google Maps.
 
-Để nhúng bản đồ tương tác vào trang, bật **Maps JavaScript API** và cấu hình khóa dành cho trình duyệt trước khi chạy Flask.
+Để nhúng bản đồ vào trang, bật Maps JavaScript API và đặt key trong Terminal trước khi chạy Flask.
 
 ```powershell
 $env:GOOGLE_MAPS_API_KEY = 'YOUR_RESTRICTED_BROWSER_KEY'
 python run.py
 ```
 
-Giới hạn key theo website chạy app (ví dụ `http://127.0.0.1:5000/*` khi chạy trên máy) và theo Maps JavaScript API. Đặt `GOOGLE_MAPS_MAP_ID` thành map ID của bạn khi triển khai. Mặc định app dùng `DEMO_MAP_ID` để thử. [Thiết lập Google Maps API](https://developers.google.com/maps/documentation/javascript/get-api-key)
+Giới hạn key theo Maps JavaScript API và địa chỉ web của app, ví dụ `http://127.0.0.1:5000/*`. Khi triển khai, đặt `GOOGLE_MAPS_MAP_ID` thành map ID của bạn. Mặc định app dùng `DEMO_MAP_ID` để thử. [Cách cấu hình Google Maps](https://developers.google.com/maps/documentation/javascript/get-api-key)
 
-### Chỉnh giao diện SCSS
+## Phát triển
 
-Sửa [outing.scss](app/static/outing.scss). Flask phục vụ [outing.css](app/static/outing.css) đã biên dịch. Sau khi sửa SCSS, dùng Node.js để biên dịch lại CSS từ thư mục gốc.
+| Vị trí | Nội dung |
+| --- | --- |
+| [`app/views/`](app/views/) | Xử lý biểu mẫu và trang kết quả |
+| [`app/api_client.py`](app/api_client.py) | Tra địa chỉ, tọa độ, dự báo và chất lượng không khí |
+| [`app/templates/`](app/templates/) | Giao diện Jinja |
+| [`app/static/`](app/static/) | SCSS, CSS đã biên dịch và JavaScript bản đồ |
+| [`tests/`](tests/) | Kiểm thử Flask với phản hồi API mô phỏng |
 
-```powershell
+Chạy kiểm thử cục bộ.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Nếu sửa [`outing.scss`](app/static/outing.scss), dùng Node.js để tạo lại CSS mà Flask phục vụ.
+
+```bash
 npx --yes sass@1.97.3 --no-source-map app/static/outing.scss app/static/outing.css
 ```
+
+GitHub Actions chạy kiểm thử, kiểm tra cú pháp JavaScript và đối chiếu CSS với SCSS khi push vào `main` hoặc mở pull request. Khi triển khai app, đặt `FLASK_SECRET_KEY` thành chuỗi ngẫu nhiên riêng để các tiến trình Flask dùng cùng một khóa phiên.
+
+## Nguồn dữ liệu
+
+- [Zipcloud](https://zipcloud.ibsnet.co.jp/) cung cấp địa chỉ từ mã bưu điện.
+- [Open-Meteo](https://open-meteo.com/) cung cấp dữ liệu thời tiết và chất lượng không khí theo CC BY 4.0.
+- [Google Maps Platform](https://developers.google.com/maps/documentation/javascript) cung cấp bản đồ.
+
+## Về dự án
+
+> đây là lần đầu tôi dùng github
+> this is the first time i use github... this is my school project
